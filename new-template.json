@@ -1,0 +1,224 @@
+{
+	"CheckTemplate1": {
+		"CommonAtributes": {
+			"Name": "TEMPLATE NAME",
+			
+			"ShowCommand_prior": "show yang operational ... or show ...",
+			"ShowCommand_post": "show yang operational ... or show ...",
+			"Software_version": {"from":"25.1", "to":"27.1"},
+			
+			"Platform": "Cisco IOS XR",
+			
+			"Ttp": "ttp template name.ttp",
+			"Ttp2": "for the post if exist if not, the collector will use the Ttp for the both",
+			
+			"Description": "Health check on Operational State of .... Comparison of two json pritouts.",
+			"Created": "richard.brazda@vodafone.com"
+		},
+		"Input": {
+			"prior": {
+				"Description": "Json file with 'show bgp sessions' jsonized classic-CLI printout taken prior the CHANGE."
+			},
+			"post": {
+				"Description": "Json file with 'show bgp sessions' jsonized classic-CLI printout taken after the CHANGE."
+			}
+		},
+		"Conditions": [
+			{
+				"Check on": "",
+				"Type": "Iterate & match",
+				"Pattern": [
+					"prior"
+				],
+				"Iterate": [
+						{
+							"XYZ": "prior[*][*]['XYZ']"
+						},
+						{}
+                    ],
+				"Match": [
+					{
+						"Attribute": "prior[*][*]['xxx']",
+						"Regex": "/^.*[n|N][n|N][i|I].*$/",
+						"Directive": "all one none"
+					},
+                    {}
+                ],
+				"Reply": {
+					"Affirmative": "OK -- ...",
+					"Negative": "Problem -- ...",
+					"Log": {
+						"Comment1": "$prior",
+						"Comment2": ""
+					}
+				},
+				"Severity": "High"
+			},
+			{
+				"Check on": "",
+				"Type": "Iterate & Filter & Compare",
+				"Pattern": [
+					"prior",
+					"post"
+				],
+				"Operator": "= != < <= > >=",
+				"Iterate": [
+						{
+							"XYZ": "prior[*][*]['XYZ']"
+						},
+						{
+							"XYZ": "post[*][*]['XYZ']"
+						}
+                    ],
+				"Filter_Match": [
+					{
+						"Attribute": "prior[*][*]['xxx']",
+						"Regex": "/^.*[n|N][n|N][i|I].*$/"
+					},{
+						"Attribute": "post[*][*]['xxx']",
+						"Regex": "/^.*[n|N][n|N][i|I].*$/"
+					}
+				],
+				"Compare": [
+					{
+						"Attribute1": "prior[*][*]['ABC']"
+					},
+					{
+						"Attribute2": "post[*][*]['ABC']"
+					}
+				],
+				"Reply": {
+					"Affirmative": "OK -- ...",
+					"Negative": "Problem -- ...",
+					"Log": {
+						"Comment1": "",
+						"Comment2": ""
+					}
+				},
+				"Severity": "High"
+			},
+			{
+				"Check on": "",
+				"Type": "Iterate & Compare",
+				"Pattern": [
+					"prior",
+					"post"
+				],
+				"Operator": "= != < <= > >=",
+				"Iterate": [
+						{
+							"XYZ": "prior[*][*]['XYZ']"
+						},
+						{
+							"XYZ": "post[*][*]['XYZ']"
+						}
+                    ],
+				"Compare": [
+					{
+						"Attribute1": "prior[*][*]['XYZ']"
+					},
+					{
+						"Attribute2": "post[*][*]['XYZ']"
+					}
+				],
+				"Reply": {
+					"Affirmative": "OK -- ",
+					"Negative": "Problem --",
+					"Log": {
+						"Comment1": ""
+					}
+				},
+				"Severity": "High"
+			},
+			{
+				"Check on": "",
+				"Type": "Compare",
+				"Pattern": [
+					"prior",
+					"post"
+				],
+				"Operator": "= != < <= > >=",
+				"Compare": [
+					{
+						"Attribute1": "prior[*][*]['XYZ']"
+					},
+					{
+						"Attribute2": "post[*][*]['XYZ']"
+					}
+				],
+				"Reply": {
+					"Affirmative": "OK -- ",
+					"Negative": "Problem --",
+					"Log": {
+						"Comment1": ""
+					}
+				},
+				"Severity": "High"
+			},
+			{
+				"Check on": "",
+				"Type": "fully compare",
+				"Pattern": [
+					"prior",
+					"post"
+				],
+				"Operator": "%> %<",
+				"Ratio": "125",
+				"Iterate": {
+
+							"XYZ": "prior[*][*]['XYZ']",
+							"XYZ": "post[*][*]['XYZ']"
+				},
+				"Compare": [
+					{
+						"Attribute1": "prior[*][*]['XYZ']"
+					},
+					{
+						"Attribute2": "post[*][*]['XYZ']"
+					}
+				],
+				"Reply": {
+					"Affirmative": "OK -- ",
+					"Negative": "Problem --",
+					"Log": {
+						"Comment1": ""
+					}
+				},
+				"Severity": "High"
+			},
+            {
+				"Check on": "",
+				"Type": "flapping check",
+				"Pattern": [
+					"prior",
+					"post"
+				],
+				"Operator": "%> %<",
+				"Ratio": "125",
+				"Iterate": {
+							"XYZ": "prior[*][*]['XYZ']",
+							"XYZ": "post[*][*]['XYZ']"
+				},
+				"Compare": [
+					{
+						"Attribute1": "prior[*][*]['XYZ']"
+					},
+					{
+						"Attribute2": "post[*][*]['XYZ']"
+					}
+				],
+				"Reply": {
+					"Affirmative": "OK -- ",
+					"Negative": "Problem --",
+					"Log": {
+						"Comment1": ""
+					}
+				},
+				"Severity": "High"
+			}
+		],
+		"Output": {
+			"Rule": "(Conditions[0]) and (Conditions[1]) and (Conditions[2]) and (Conditions[3])"
+		}
+	}
+}
